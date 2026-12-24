@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.shiroko.testhost" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+    <queries><intent><action android:name="miui.service.wallpaper.SuperWallpaperService"/></intent></queries>
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Emulator protocol test">
+        <activity android:name=".HostActivity" android:exported="true"/>
+    </application>
+</manifest>

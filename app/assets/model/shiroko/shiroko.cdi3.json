@@ -1,0 +1,542 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "Param",
+			"GroupId": "",
+			"Name": "temp"
+		},
+		{
+			"Id": "PARAM_ANGLE_X",
+			"GroupId": "ParamGroup",
+			"Name": "Angle X"
+		},
+		{
+			"Id": "PARAM_ANGLE_Y",
+			"GroupId": "ParamGroup",
+			"Name": "Angle Y"
+		},
+		{
+			"Id": "PARAM_ANGLE_Z",
+			"GroupId": "ParamGroup",
+			"Name": "Angle Z"
+		},
+		{
+			"Id": "PARAM_EAR_R_FORM",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear R Form"
+		},
+		{
+			"Id": "ParamEarRFormII",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear R Form II"
+		},
+		{
+			"Id": "PARAM_EAR_L_FORM",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear L Form"
+		},
+		{
+			"Id": "ParamEarLFormII",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear L Form II"
+		},
+		{
+			"Id": "PARAM_EAR_FUR_1",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear Fur 1"
+		},
+		{
+			"Id": "PARAM_EAR_FUR_2",
+			"GroupId": "ParamGroup5",
+			"Name": "Ear Fur 2"
+		},
+		{
+			"Id": "PARAM_EYE_R_OPEN",
+			"GroupId": "ParamGroup3",
+			"Name": "EyeR Open"
+		},
+		{
+			"Id": "PARAM_EYE_L_OPEN",
+			"GroupId": "ParamGroup3",
+			"Name": "EyeL Open"
+		},
+		{
+			"Id": "PARAM_EYE_BALL_X",
+			"GroupId": "ParamGroup3",
+			"Name": "Eyeball X"
+		},
+		{
+			"Id": "PARAM_EYE_BALL_Y",
+			"GroupId": "ParamGroup3",
+			"Name": "Eyeball Y"
+		},
+		{
+			"Id": "PARAM_MOUTH_FORM",
+			"GroupId": "ParamGroup3",
+			"Name": "Mouth Form"
+		},
+		{
+			"Id": "PARAM_MOUTH_OPEN_Y",
+			"GroupId": "ParamGroup3",
+			"Name": "Mouth Open"
+		},
+		{
+			"Id": "PARAM_BODY_ANGLE_Y",
+			"GroupId": "ParamGroup8",
+			"Name": "Body Y"
+		},
+		{
+			"Id": "PARAM_BODY_ANGLE_Z_2",
+			"GroupId": "ParamGroup8",
+			"Name": "Body Z2"
+		},
+		{
+			"Id": "PARAM_BODY_ANGLE_Z",
+			"GroupId": "ParamGroup8",
+			"Name": "Body Z"
+		},
+		{
+			"Id": "PARAM_BODY_ANGLE_Y_2",
+			"GroupId": "ParamGroup8",
+			"Name": "Body Y2"
+		},
+		{
+			"Id": "PARAM_BREATH",
+			"GroupId": "ParamGroup8",
+			"Name": "Breathing"
+		},
+		{
+			"Id": "PARAM_HAIR_F_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair F1"
+		},
+		{
+			"Id": "PARAM_HAIR_F_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair F2"
+		},
+		{
+			"Id": "PARAM_HAIR_F_3",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair F3"
+		},
+		{
+			"Id": "PARAM_HAIR_F_4",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair F4"
+		},
+		{
+			"Id": "PARAM_HAIR_S_3",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair S3"
+		},
+		{
+			"Id": "PARAM_HAIR_S_4",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair S4"
+		},
+		{
+			"Id": "PARAM_HAIR_S_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair S1"
+		},
+		{
+			"Id": "PARAM_HAIR_S_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair S2"
+		},
+		{
+			"Id": "PARAM_HAIR_S_5",
+			"GroupId": "ParamGroup7",
+			"Name": "Hair S2y"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Z_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Z1"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Z_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Z2"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Z_5",
+			"GroupId": "ParamGroup7",
+			"Name": "ShortCurlZ2y"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Z_3",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Z3"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Z_4",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Z4"
+		},
+		{
+			"Id": "PARAM_SHORT_CURL_Y_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Y1"
+		},
+		{
+			"Id": "PARAMP_SHORT_CURL_Y_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Short Curl Y2"
+		},
+		{
+			"Id": "PARAM_RIBBON_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon 1"
+		},
+		{
+			"Id": "PARAM_RIBBON_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon 2"
+		},
+		{
+			"Id": "PARAM_RIBBON_TAIL_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon Tail 1"
+		},
+		{
+			"Id": "PARAM_RIBBON_TAIL_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon Tail 2"
+		},
+		{
+			"Id": "PARAM_RIBBON_TAIL_3",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon Tail 3"
+		},
+		{
+			"Id": "PARAM_RIBBON_TAIL_4",
+			"GroupId": "ParamGroup7",
+			"Name": "Ribbon Tail 4"
+		},
+		{
+			"Id": "PARAM_BIG_RIBBON_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Big Ribbon 1"
+		},
+		{
+			"Id": "PARAM_BIG_RIBBON_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Big Ribbon 2"
+		},
+		{
+			"Id": "PARAM_SKIRT_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Skirt 1"
+		},
+		{
+			"Id": "PARAM_SKIRT_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Skirt 2"
+		},
+		{
+			"Id": "PARAM_SKIRT_X_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Skirt X1"
+		},
+		{
+			"Id": "PARAM_GLASSES_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Glasses 1"
+		},
+		{
+			"Id": "PARAM_GLASSES_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Glasses 2"
+		},
+		{
+			"Id": "PARAM_ACC_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Acc 1"
+		},
+		{
+			"Id": "PARAM_ACC_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Acc 2"
+		},
+		{
+			"Id": "PARAM_ACC_3",
+			"GroupId": "ParamGroup7",
+			"Name": "Acc 3"
+		},
+		{
+			"Id": "PARAM_ACC_4",
+			"GroupId": "ParamGroup7",
+			"Name": "Acc 4"
+		},
+		{
+			"Id": "PARAM_FRILL_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Frill 1"
+		},
+		{
+			"Id": "PARAM_FRILL_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Frill 2"
+		},
+		{
+			"Id": "PARAM_LIGHT_1",
+			"GroupId": "ParamGroup7",
+			"Name": "Light 1"
+		},
+		{
+			"Id": "PARAM_LIGHT_2",
+			"GroupId": "ParamGroup7",
+			"Name": "Light 2"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "Face"
+		},
+		{
+			"Id": "ParamGroup5",
+			"GroupId": "",
+			"Name": "Kemono Ears"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "Eyes"
+		},
+		{
+			"Id": "ParamGroup8",
+			"GroupId": "",
+			"Name": "Body"
+		},
+		{
+			"Id": "ParamGroup7",
+			"GroupId": "",
+			"Name": "Physics"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part5",
+			"Name": "shiroko_texture2.psd (Corresponding layer not found)"
+		},
+		{
+			"Id": "Part4",
+			"Name": "shiroko_texture2.psd (Corresponding layer not found)"
+		},
+		{
+			"Id": "Part2",
+			"Name": "shiroko_texture2.psd"
+		},
+		{
+			"Id": "Part",
+			"Name": "Group 1"
+		},
+		{
+			"Id": "Part3",
+			"Name": "halo"
+		},
+		{
+			"Id": "fhair01",
+			"Name": "fhair01"
+		},
+		{
+			"Id": "earL",
+			"Name": "earL"
+		},
+		{
+			"Id": "eyebrow",
+			"Name": "eyebrow"
+		},
+		{
+			"Id": "eyeR",
+			"Name": "eyeR"
+		},
+		{
+			"Id": "eyeL",
+			"Name": "eyeL"
+		},
+		{
+			"Id": "nose",
+			"Name": "nose"
+		},
+		{
+			"Id": "faceshadow",
+			"Name": "faceshadow"
+		},
+		{
+			"Id": "facebase",
+			"Name": "facebase"
+		},
+		{
+			"Id": "scarfF",
+			"Name": "scarfF"
+		},
+		{
+			"Id": "scarfB",
+			"Name": "scarfB"
+		},
+		{
+			"Id": "bhairs",
+			"Name": "bhairs"
+		},
+		{
+			"Id": "upper",
+			"Name": "upper"
+		},
+		{
+			"Id": "scarftail",
+			"Name": "scarftail"
+		},
+		{
+			"Id": "ArtMesh82_Skinning",
+			"Name": "Layer 32(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh83_Skinning",
+			"Name": "Layer 33(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh84_Skinning",
+			"Name": "Layer 34(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh85_Skinning",
+			"Name": "Layer 35(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh86_Skinning",
+			"Name": "Layer 36(蒙皮)"
+		},
+		{
+			"Id": "skirt",
+			"Name": "skirt"
+		},
+		{
+			"Id": "ArtMesh29_Skinning",
+			"Name": "Layer 19(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh32_Skinning",
+			"Name": "Layer 18 copy(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh33_Skinning",
+			"Name": "Layer 17(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh39_Skinning",
+			"Name": "Layer 2(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh40_Skinning",
+			"Name": "Layer 13(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh41_Skinning",
+			"Name": "Layer 5(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh42_Skinning",
+			"Name": "Layer 14(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh44_Skinning",
+			"Name": "Layer 8(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh45_Skinning",
+			"Name": "Layer 6(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh46_Skinning",
+			"Name": "Layer 5 copy(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh47_Skinning",
+			"Name": "Layer 12(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh48_Skinning",
+			"Name": "Layer 3(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh49_Skinning",
+			"Name": "Layer 4(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh50_Skinning",
+			"Name": "Layer 15(蒙皮)"
+		},
+		{
+			"Id": "mouth",
+			"Name": "mouth"
+		},
+		{
+			"Id": "ArtMesh63_Skinning",
+			"Name": "Layer 80(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh64_Skinning",
+			"Name": "Layer 81(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh65_Skinning",
+			"Name": "Layer 82(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh66_Skinning",
+			"Name": "Layer 83(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh67_Skinning",
+			"Name": "Layer 84(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh81_Skinning",
+			"Name": "Layer 30(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh87_Skinning",
+			"Name": "Layer 37(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh88_Skinning",
+			"Name": "Layer 38(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh89_Skinning",
+			"Name": "Layer 39(蒙皮)"
+		},
+		{
+			"Id": "ArtMesh90_Skinning",
+			"Name": "Layer 18(蒙皮)"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"PARAM_EYE_BALL_X",
+			"PARAM_EYE_BALL_Y"
+		],
+		[
+			"PARAM_BIG_RIBBON_1",
+			"PARAM_BIG_RIBBON_2"
+		],
+		[
+			"PARAM_SKIRT_1",
+			"PARAM_SKIRT_2"
+		],
+		[
+			"PARAM_ACC_1",
+			"PARAM_ACC_2"
+		],
+		[
+			"PARAM_FRILL_1",
+			"PARAM_FRILL_2"
+		]
+	]
+}

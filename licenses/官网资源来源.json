@@ -1,0 +1,87 @@
+[
+  {
+    "path": "model/shiroko/shiroko.moc3",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/sp/shiroko/shiroko.moc3",
+    "bytes": 509312,
+    "sha256": "d56cc1331f1882926283062e2a3874e51805017bd96448cf47afb7d6d3c6b968"
+  },
+  {
+    "path": "model/shiroko/shiroko.cdi3.json",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/sp/shiroko/shiroko.cdi3.json",
+    "bytes": 8969,
+    "sha256": "3e3d9a1e935edc682a81d7c09e4aade40d1b87c1fb4238dccdb08831ffaa6b0a"
+  },
+  {
+    "path": "model/shiroko/shiroko.2048/texture_00.png",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/sp/shiroko/shiroko.2048/texture_00.png",
+    "bytes": 2289863,
+    "sha256": "f51e72d96717a37f6008ee8e84e0ec50e339c481d064f593ae61270dd5909fc2"
+  },
+  {
+    "path": "model/shiroko/motions/Scene1.motion3.json",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/sp/shiroko/motions/Scene1.motion3.json",
+    "bytes": 237019,
+    "sha256": "fd8439b50b8f5ab40b481b3c7249dc245abcf4de1a0cf49e60b410cb36003897"
+  },
+  {
+    "path": "background/bgM1.bb677408.png",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/bgM1.bb677408.png",
+    "bytes": 64510,
+    "sha256": "bb677408acae81a1150dbfffa44c218bc3700430ab69259469f762987e13fef8"
+  },
+  {
+    "path": "background/bgM.e60904df.png",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/bgM.e60904df.png",
+    "bytes": 14883,
+    "sha256": "e60904df998e574722b4cfc701e62853f169fe34a5d649662d72eb1a8a5fbd39"
+  },
+  {
+    "path": "runtime/live2dcubismcore.min.js",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/live2dcubismcore.min.js",
+    "bytes": 184856,
+    "sha256": "0a3ee3db125c9aeccdcd85fce81b1174f7af47b3b681f0e7cc9038a711076007"
+  },
+  {
+    "path": "background/twigM.embedded.png",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/Home.49066bd4.js#Kh",
+    "bytes": 3642,
+    "sha256": "718338233fc3ab82a8e33b4a771fa9a326fa80ae9f12802fb275215a181ad6bb",
+    "extraction": "base64 PNG from variable Kh"
+  },
+  {
+    "path": "model/shiroko/shiroko.model3.json",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/sp/shiroko/shiroko.model3.json",
+    "bytes": 425,
+    "sha256": "8c001e309d891d1d7c52bb574705524e5d3d901f2c269e3385b0f1db12bffd31"
+  },
+  {
+    "path": "source/index.html",
+    "url": "https://bluearchive-cn.com/",
+    "bytes": 8115,
+    "sha256": "15dc60b4a4a9f46451cbefd6551b769d7fd3eaf71186b0a34b0ad5127156058b"
+  },
+  {
+    "path": "source/index.1420e1c5.js",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/index.1420e1c5.js",
+    "bytes": 247606,
+    "sha256": "16d0ea7237e98e45b0626889ce25c38d51e5f4ca0f31ea83abc04cd958099bd5"
+  },
+  {
+    "path": "source/index.8590fbef.css",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/index.8590fbef.css",
+    "bytes": 53963,
+    "sha256": "89fee42e7830c421f0dca12b967504a6f5430372f7a7a81347ba9e44d2102472"
+  },
+  {
+    "path": "source/Home.49066bd4.js",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/Home.49066bd4.js",
+    "bytes": 325750,
+    "sha256": "ab189f60849c59c50acbe84a95ecfea5b18fe419410c467070ed6b7b298368d1"
+  },
+  {
+    "path": "source/Home.e350104b.css",
+    "url": "https://webcnstatic.yostar.net/ba_cn_web/prod/web/assets/Home.e350104b.css",
+    "bytes": 469941,
+    "sha256": "31cc9d4afb266d4d97a592afdfc83324b6cf69113259d6617c7bfdda33ba4eec"
+  }
+]

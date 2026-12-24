@@ -1,0 +1,80 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.shiroko.wallpaper" android:versionCode="142" android:versionName="1.4.1">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+    <uses-feature android:glEsVersion="0x00020000" android:required="true"/>
+    <uses-feature android:name="android.software.live_wallpaper" android:required="true"/>
+    <queries>
+        <package android:name="com.miui.miwallpaper"/>
+        <package android:name="com.android.thememanager"/>
+        <package android:name="com.miui.aod"/>
+        <intent><action android:name="miui.service.wallpaper.SuperWallpaperService"/></intent>
+    </queries>
+    <application android:label="@string/app_name" android:icon="@drawable/ic_launcher"
+        android:theme="@style/AppTheme" android:allowBackup="false"
+        android:extractNativeLibs="false" android:supportsRtl="true">
+        <provider android:name=".WallpaperPreferences" android:authorities="com.shiroko.wallpaper.preferences"
+            android:exported="true" android:permission="android.permission.WRITE_SECURE_SETTINGS"/>
+        <service android:name=".ShirokoWallpaperService" android:label="@string/app_name"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true"
+            android:directBootAware="true">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/wallpaper"/>
+        </service>
+        <service android:name=".superwallpaper.ShirokoSuperWallpaper" android:label="@string/app_name"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService"/>
+                <action android:name="miui.service.wallpaper.SuperWallpaperService"/>
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/wallpaper"/>
+            <meta-data android:name="is_super_wallpaper" android:value="true"/>
+            <meta-data android:name="mini_android_version" android:value="35"/>
+            <meta-data android:name="id" android:value="@string/super_wallpaper_id"/>
+            <meta-data android:name="title" android:value="@string/app_name"/>
+            <meta-data android:name="summary" android:value="@string/wallpaper_description"/>
+            <meta-data android:name="banner" android:resource="@drawable/miui_banner"/>
+            <meta-data android:name="preview" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="path" android:value="data/data/"/>
+            <meta-data android:name="aod_small_preview" android:resource="@drawable/miui_aod"/>
+            <meta-data android:name="aod_small_preview_dark" android:resource="@drawable/miui_aod"/>
+            <meta-data android:name="lockscreen_small_preview" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="lockscreen_small_preview_dark" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="desk_position_count" android:value="1"/>
+            <meta-data android:name="home_small_preview_0" android:resource="@drawable/miui_home"/>
+            <meta-data android:name="home_small_preview_0_dark" android:resource="@drawable/miui_home"/>
+            <meta-data android:name="clock_position_x" android:value="0.34"/>
+            <meta-data android:name="clock_position_y" android:value="0.12"/>
+            <meta-data android:name="dual_clock_position_x_anchor_right" android:value="0.65"/>
+            <meta-data android:name="dual_clock_position_y" android:value="0.60"/>
+        </service>
+        <service android:name=".superwallpaper.ShirokoPreviewSuperWallpaper" android:label="@string/app_name"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService"/>
+                <action android:name="miui.service.wallpaper.SuperWallpaperService"/>
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/wallpaper"/>
+            <meta-data android:name="is_super_wallpaper" android:value="true"/>
+            <meta-data android:name="mini_android_version" android:value="35"/>
+            <meta-data android:name="id" android:value="@string/super_wallpaper_id"/>
+            <meta-data android:name="title" android:value="@string/app_name"/>
+            <meta-data android:name="summary" android:value="@string/wallpaper_description"/>
+            <meta-data android:name="banner" android:resource="@drawable/miui_banner"/>
+            <meta-data android:name="preview" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="path" android:value="data/data/"/>
+            <meta-data android:name="aod_small_preview" android:resource="@drawable/miui_aod"/>
+            <meta-data android:name="aod_small_preview_dark" android:resource="@drawable/miui_aod"/>
+            <meta-data android:name="lockscreen_small_preview" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="lockscreen_small_preview_dark" android:resource="@drawable/miui_lock"/>
+            <meta-data android:name="desk_position_count" android:value="1"/>
+            <meta-data android:name="home_small_preview_0" android:resource="@drawable/miui_home"/>
+            <meta-data android:name="home_small_preview_0_dark" android:resource="@drawable/miui_home"/>
+            <meta-data android:name="clock_position_x" android:value="0.34"/>
+            <meta-data android:name="clock_position_y" android:value="0.12"/>
+            <meta-data android:name="dual_clock_position_x_anchor_right" android:value="0.65"/>
+            <meta-data android:name="dual_clock_position_y" android:value="0.60"/>
+        </service>
+    </application>
+</manifest>

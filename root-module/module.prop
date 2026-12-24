@@ -1,0 +1,6 @@
+id=shiroko_super_wallpaper
+name=白子超级壁纸 · 系统息屏增强
+version=1.4.1
+versionCode=142
+author=Personal Wallpaper Project
+description=将白子 Live2D 壁纸作为系统预装应用提供，申请 Android 息屏壁纸权限。适用于 Root 环境；HyperOS AOD 的实际显示仍取决于系统支持。

@@ -1,0 +1,17 @@
+{
+  "page": "https://kivo.wiki/data/character/86?mode=appreciation",
+  "observed_urls": [
+    "https://static.kivo.wiki/models/Shiroko_Original_Halo/Shiroko_Original_Halo.obj",
+    "https://static.kivo.wiki/models/Shiroko_Original_Halo/Shiroko_Original_Halo.png"
+  ],
+  "retrieved": "2026-12-24",
+  "processing": "Original geometry and UVs; rigid rotation to top view, centering and uniform normalization.",
+  "vertices": 256,
+  "triangles": 376,
+  "sha256": {
+    "halo-top.png": "e9832b6483b548e2b42b6f80f565a788122d60319a3e0ed2ccd58afa94e4c05c",
+    "shiroko.halo": "6fe84ea94f5c0c33b2ca596b576680834ecae217ec371fb342703cb73bbb08d8",
+    "Shiroko_Original_Halo.obj": "5662443eda95583966306cfe02fb3a4ff502fed19391217b34836bb7f3fe6803",
+    "Shiroko_Original_Halo.png": "b904a86f4857c3ee001bec057f505ade200012081b70d9a674173b8af3196b65"
+  }
+}
