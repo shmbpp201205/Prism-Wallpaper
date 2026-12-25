@@ -13,7 +13,7 @@ import static de.robv.android.xposed.XposedHelpers.*;
 /** Layout policy for Xiaomi's two native AOD clocks, restricted to the active wallpaper. */
 final class AmbientLayout {
     private static final String PKG="com.shiroko.wallpaper";
-    static volatile boolean side,move=true,icons=true;
+    static volatile boolean prism,side,move=true,icons=true;
     private static Context host;
     private static void send(String suffix,float shift){
         Intent intent=new Intent(PKG+".AOD_"+suffix).setPackage(PKG)
@@ -27,7 +27,7 @@ final class AmbientLayout {
             public void onReceive(Context c,Intent i){
                 if(!PKG.equals(getSentFromPackage()))return;
                 move=i.getBooleanExtra("move",true);icons=i.getBooleanExtra("icons",true);
-                side=i.getBooleanExtra("side",false);
+                prism=i.getBooleanExtra("prism",false);side=i.getBooleanExtra("side",false);
                 XposedBridge.log("ShirokoAod: side="+side+" move="+move+" icons="+icons);
             }
         },new IntentFilter(PKG+".AOD_CONFIG"),Context.RECEIVER_EXPORTED);
@@ -39,8 +39,8 @@ final class AmbientLayout {
         if(!pair)return;
         float top=getFloatField(style,"sRangeTopRate");
         float span=Math.max(.01f,getFloatField(style,"sRangeBottomRate")-top);
-        callMethod(style,"setData",.412f,(.428f-top)/span,.62f,(.428f-top)/span,0);
-        setFloatField(style,"mNotificationPositionY",(.625f-top)/span);
+        callMethod(style,"setData",prism?.365f:.412f,(.428f-top)/span,.62f,(.428f-top)/span,0);
+        setFloatField(style,"mNotificationPositionY",((prism?.57f:.625f)-top)/span);
     }
     static void install(ClassLoader loader,Class<?> controller,BooleanSupplier active){
         Class<?> panel=findClass("com.miui.aod.AODView",loader);

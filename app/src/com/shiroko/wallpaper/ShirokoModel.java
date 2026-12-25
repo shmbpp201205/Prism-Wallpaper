@@ -12,7 +12,7 @@ import static android.opengl.GLES20.*;
 
 final class ShirokoModel extends CubismUserModel {
     private CubismMotion idle;
-    private int texture;
+    private int texture; private int[] atlases;
     private boolean diagnosed;
     float minX = Float.MAX_VALUE, maxX = -Float.MAX_VALUE;
     float minY = Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
@@ -57,16 +57,17 @@ final class ShirokoModel extends CubismUserModel {
         ringAngle=(float)Math.toDegrees(Math.atan2(ry-ly,rx-lx));
     }
 
-    ShirokoModel(Context context, int width, int height) {
-        loadModel(Files.read(context, "model/shiroko/shiroko.moc3"), true);
+    ShirokoModel(Context context,int width,int height){this(context,width,height,false);}
+    ShirokoModel(Context context, int width, int height,boolean prism) {
+        loadModel(Files.read(context, prism?"prism/Prism.moc3":"model/shiroko/shiroko.moc3"), true);
         if (model == null) throw new IllegalStateException("Cubism rejected shiroko.moc3");
-        idle = CubismMotion.create(Files.read(context, "model/shiroko/motions/Scene1.motion3.json"));
+        idle = CubismMotion.create(Files.read(context, prism?"prism/Idle.motion3.json":"model/shiroko/motions/Scene1.motion3.json"));
         idle.setLoop(true); idle.setLoopFadeIn(false); idle.setFadeInTime(.3f);
         motionManager.startMotionPriority(idle, 1);
         model.update();
         for (int i = 0; i < model.getDrawableCount(); i++) {
-            Anchor l=bind(i,153,285),r=bind(i,251,304);
-            if(l!=null&&r!=null){left=l;right=r;}
+            if(!prism){Anchor l=bind(i,153,285),r=bind(i,251,304);
+            if(l!=null&&r!=null){left=l;right=r;}}
             float[] vertices = model.getDrawableVertices(i);
             for (int j = 0; j < vertices.length; j += 2) {
                 minX = Math.min(minX, vertices[j]); maxX = Math.max(maxX, vertices[j]);
@@ -76,6 +77,15 @@ final class ShirokoModel extends CubismUserModel {
         trackRing();
         Log.i("Shiroko","Halo anchor="+(left==null?-1:left.mesh)+" pose="+ringX+","+ringY+","+ringWidth+","+ringAngle);
         setupRenderer(CubismRendererAndroid.create(width, height));
+        if(prism){
+            CubismRendererAndroid renderer=getRenderer();atlases=new int[4];
+            for(int i=0;i<4;i++){
+                byte[] bytes=Files.read(context,"prism/atlas2048_"+i+".webp");
+                Bitmap bm=BitmapFactory.decodeByteArray(bytes,0,bytes.length);
+                atlases[i]=Quad.upload(bm);bm.recycle();glGenerateMipmap(GL_TEXTURE_2D);renderer.bindTexture(i,atlases[i]);
+            }
+            texture=atlases[0];renderer.isPremultipliedAlpha(true);return;
+        }
         byte[] data = Files.read(context, "model/shiroko/shiroko.2048/texture_00.png");
         Bitmap bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
         texture = Quad.upload(bitmap); bitmap.recycle();
@@ -96,7 +106,7 @@ final class ShirokoModel extends CubismUserModel {
         setRenderTargetSize(width,height);
         float scale = targetHeight / Math.max(.01f, maxY - minY);
         // The rifle extends far to the left: center the portrait, not the rifle.
-        float cx = minX + (maxX-minX)*.72f, cy = (minY + maxY) / 2;
+        float cx = minX + (maxX-minX)*(atlases==null?.72f:.5f), cy = (minY + maxY) / 2;
         float[] a = projection.getArray();
         projection.loadIdentity();
         a[0] = scale * 2 / width; a[5] = scale * 2 / height;
@@ -120,6 +130,6 @@ final class ShirokoModel extends CubismUserModel {
     }
     void releaseModel() {
         delete();
-        glDeleteTextures(1, new int[]{texture}, 0);
+        if(atlases!=null)glDeleteTextures(4,atlases,0);else glDeleteTextures(1, new int[]{texture}, 0);
     }
 }

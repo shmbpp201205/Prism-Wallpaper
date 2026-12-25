@@ -58,7 +58,8 @@ def main():
     version_code=manifest_tree.getroot().attrib["{http://schemas.android.com/apk/res/android}versionCode"]
     # Android's Windows aapt2/zipalign still use narrow filesystem APIs.
     if not str(ROOT).isascii():
-        stage = Path(tempfile.gettempdir()) / "ShirokoAndroidBuild"
+        stage_dir = tempfile.TemporaryDirectory(prefix="PrismBuild-")
+        stage = Path(stage_dir.name)
         stage.mkdir(parents=True, exist_ok=True)
         clear_generated(stage / selected, stage)
         for name in ("app", "bridge", "vendor", "keys", "tests/miui-host"):
@@ -98,9 +99,10 @@ def main():
             .replace('android:versionName="'+version+'"', 'android:versionName="'+version+'-system"')
             .replace("<uses-sdk", '<uses-permission android:name="android.permission.AMBIENT_WALLPAPER"/>\n    <uses-sdk'),
             "utf-8")
-        description = app / "res/xml/wallpaper.xml"
-        description.write_text(description.read_text("utf-8").replace(
-            'supportsAmbientMode="false"', 'supportsAmbientMode="true"'), "utf-8")
+        for name in ("wallpaper.xml", "prism.xml"):
+            description = app / "res/xml" / name
+            description.write_text(description.read_text("utf-8").replace(
+                'supportsAmbientMode="false"', 'supportsAmbientMode="true"'), "utf-8")
     build = ROOT / ("build-host" if args.host_test else "build-bridge" if args.bridge else "build-system" if args.system else "build")
     classes = build / "classes"
     generated = build / "generated"
@@ -110,7 +112,7 @@ def main():
         path.mkdir(parents=True, exist_ok=True)
     framework = ROOT / "vendor/framework"
     core = ROOT / "vendor/Live2DCubismCore.aar"
-    if not core.exists():
+    if not args.bridge and not args.host_test and not core.exists():
         raise SystemExit("Missing vendor/Live2DCubismCore.aar. See README.")
     core_jar = build / "core.jar"
     if not args.bridge and not args.host_test:
@@ -160,7 +162,7 @@ def main():
                         archive.writestr("lib/" + item[4:], source.read(item), compress_type=zipfile.ZIP_STORED)
     aligned = build / "aligned.apk"
     run([tool("zipalign"), "-P", "16", "-f", "4", unsigned, aligned])
-    key = ROOT / "keys/personal.jks"
+    key = Path(os.environ.get("PRISM_SIGNING_FILE", ROOT / "keys/personal.jks")).resolve()
     if not key.exists():
         run([executable("keytool"), "-genkeypair", "-keystore", key, "-storepass",
              "android", "-keypass", "android", "-alias", "wallpaper", "-keyalg", "RSA",

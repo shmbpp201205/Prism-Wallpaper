@@ -21,6 +21,12 @@ final class AodCompatibility {
     private static final Set<Class<?>> attached=new HashSet<>();
     private static XC_MethodHook.Unhook watcher;
     private static volatile boolean eligible, linked;
+    private static boolean isWallpaper(String service){
+        String prefix=PKG+".superwallpaper.";
+        return (prefix+"ShirokoSuperWallpaper").equals(service)
+            || (prefix+"ShirokoliveSuperWallpaper").equals(service)
+            || (prefix+"PrismSuperWallpaper").equals(service);
+    }
     private static boolean enabled(){return eligible && linked && !AmbientLayout.side;}
 
     // Only the SystemUI-hosted AOD plugin. Keep the wallpaper path active
@@ -103,7 +109,7 @@ final class AodCompatibility {
                         if(app==null)return;
                         WallpaperInfo info=WallpaperManager.getInstance(app).getWallpaperInfo();
                         if(info==null||!PKG.equals(info.getPackageName())
-                                ||!(PKG+".superwallpaper.ShirokoSuperWallpaper").equals(info.getServiceName()))
+                                ||!isWallpaper(info.getServiceName()))
                             return;
                         if(!Boolean.TRUE.equals(XposedHelpers.callMethod(info,"supportsAmbientMode"))
                                 ||app.getPackageManager().checkPermission(

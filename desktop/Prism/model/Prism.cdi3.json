@@ -1,0 +1,179 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "",
+      "Name": "头部左右"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "",
+      "Name": "头部俯仰"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "",
+      "Name": "侧倾"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "",
+      "Name": "呼吸"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "",
+      "Name": "左眼开合"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "",
+      "Name": "右眼开合"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "",
+      "Name": "视线左右"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "",
+      "Name": "视线上下"
+    },
+    {
+      "Id": "ParamEyeSmile",
+      "GroupId": "",
+      "Name": "笑眼"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "",
+      "Name": "左眉高低"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "",
+      "Name": "右眉高低"
+    },
+    {
+      "Id": "ParamBrowForm",
+      "GroupId": "",
+      "Name": "眉形"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "",
+      "Name": "张嘴"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "",
+      "Name": "微笑"
+    },
+    {
+      "Id": "ParamCheek",
+      "GroupId": "",
+      "Name": "脸颊红晕"
+    },
+    {
+      "Id": "ParamEyeStars",
+      "GroupId": "",
+      "Name": "星光"
+    },
+    {
+      "Id": "ParamEyeWet",
+      "GroupId": "",
+      "Name": "眼角微光"
+    },
+    {
+      "Id": "ParamTwinPearl",
+      "GroupId": "",
+      "Name": "浅发根部"
+    },
+    {
+      "Id": "ParamPearlTip",
+      "GroupId": "",
+      "Name": "浅发末梢"
+    },
+    {
+      "Id": "ParamTwinInk",
+      "GroupId": "",
+      "Name": "深发根部"
+    },
+    {
+      "Id": "ParamInkTip",
+      "GroupId": "",
+      "Name": "深发末梢"
+    },
+    {
+      "Id": "ParamFringe",
+      "GroupId": "",
+      "Name": "刘海"
+    },
+    {
+      "Id": "ParamCap",
+      "GroupId": "",
+      "Name": "头巾"
+    },
+    {
+      "Id": "ParamSleeve",
+      "GroupId": "",
+      "Name": "捧珠"
+    },
+    {
+      "Id": "ParamSkirt",
+      "GroupId": "",
+      "Name": "裙摆"
+    },
+    {
+      "Id": "ParamRibbon",
+      "GroupId": "",
+      "Name": "蝴蝶结"
+    },
+    {
+      "Id": "ParamGlint",
+      "GroupId": "",
+      "Name": "晶体反光"
+    }
+  ],
+  "ParameterGroups": [],
+  "Parts": [
+    {
+      "Id": "PartDress",
+      "Name": "Dress"
+    },
+    {
+      "Id": "PartHair",
+      "Name": "Hair"
+    },
+    {
+      "Id": "PartBody",
+      "Name": "Body"
+    },
+    {
+      "Id": "PartHead",
+      "Name": "Head"
+    },
+    {
+      "Id": "PartFace",
+      "Name": "Face"
+    },
+    {
+      "Id": "PartHeaddress",
+      "Name": "Headdress"
+    },
+    {
+      "Id": "PartArms",
+      "Name": "Arms"
+    },
+    {
+      "Id": "PartHands",
+      "Name": "Hands"
+    },
+    {
+      "Id": "PartCrystal",
+      "Name": "Crystal"
+    }
+  ]
+}

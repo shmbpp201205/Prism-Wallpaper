@@ -16,11 +16,18 @@ import java.util.ArrayList;
 public class ShirokoWallpaperService extends WallpaperService {
     static final String BRIDGE_ACTION="com.shiroko.wallpaper.STATE";
     static final String SYNC="com.shiroko.wallpaper.AOD_QUERY", OFFSET="com.shiroko.wallpaper.AOD_POSITION";
+    // Legacy shared wallpaper reads activePrism. Native cards pin each engine independently.
+    protected int sceneOverride(){return -1;}
+    protected boolean previewOnly(){return false;}
+    private Options options(){
+        int scene=sceneOverride();
+        return scene<0?new Options(this):new Options(this,scene==1);
+    }
     private void publish(){
-        if(Build.VERSION.SDK_INT<34)return;
-        Options o=new Options(this);
+        if(Build.VERSION.SDK_INT<34||previewOnly())return;
+        Options o=options();
         Intent config=new Intent("com.shiroko.wallpaper.AOD_CONFIG").setPackage("com.android.systemui")
-            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("side",o.side)
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("side",o.side).putExtra("prism",o.prism)
             .putExtra("move",o.drift).putExtra("icons",o.icons);
         sendBroadcast(config,null,android.app.BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
     }
@@ -29,10 +36,10 @@ public class ShirokoWallpaperService extends WallpaperService {
         ShirokoEngine engine=new ShirokoEngine();engines.add(engine);return engine;
     }
     @Override protected void dump(FileDescriptor fd,PrintWriter writer,String[] args) {
-        writer.println("Shiroko Super Wallpaper 1.4.1 / Xiaomi protocol / halo AOD");
+        writer.println("Super Wallpaper 1.5.5 / Xiaomi protocol / scene="+(options().prism?"prism":"shiroko")+" softUnlock="+options().softUnlock+" previewOnly="+previewOnly());
         for(ShirokoEngine engine:engines){
             writer.println(RenderHub.get(this).diagnostics(engine.target));
-            writer.println("aodSide="+new Options(this).side+" lastShift="+engine.shift);
+            writer.println("aodSide="+options().side+" lastShift="+engine.shift);
             writer.println("miuiMode="+engine.miuiMode+" lastCommand="+engine.lastCommand
                 +" ambientCallbacks="+engine.ambientCallbacks);
         }
@@ -61,12 +68,12 @@ public class ShirokoWallpaperService extends WallpaperService {
             @Override public void onReceive(Context context,Intent intent) {
                 String action=intent.getAction();
                 if(SYNC.equals(action)||OFFSET.equals(action)){
-                    if(Build.VERSION.SDK_INT<34||isPreview()||!"com.android.systemui".equals(getSentFromPackage()))return;
+                    if(Build.VERSION.SDK_INT<34||isPreview()||previewOnly()||!"com.android.systemui".equals(getSentFromPackage()))return;
                     if(SYNC.equals(action)){publish();return;}
                     float value=intent.getFloatExtra("shift",0);
                     if(!Float.isFinite(value)||Math.abs(value)>.15f)return;
                     shift=value;
-                    if(ambient&&new Options(context).side)hub.ambientOffset(target,0,shift);
+                    if(ambient&&options().side)hub.ambientOffset(target,0,shift);
                     return;
                 }
                 int preview=MiuiWallpaperProtocol.previewMode(action);
@@ -109,10 +116,11 @@ public class ShirokoWallpaperService extends WallpaperService {
             receiverRegistered=true;
             if(!isPreview())publish();
             Options.prefs(ShirokoWallpaperService.this).registerOnSharedPreferenceChangeListener(this);
+            createDeviceProtectedStorageContext().getSharedPreferences("prism",0).registerOnSharedPreferenceChangeListener(this);
         }
         @Override public void onSurfaceChanged(SurfaceHolder holder,int format,int width,int height) {
             super.onSurfaceChanged(holder,format,width,height);
-            if(target==null)target=hub.attach(holder.getSurface(),width,height);
+            if(target==null)target=hub.attach(holder.getSurface(),width,height,sceneOverride());
             else {target.width=width;target.height=height;}
             target.visible=visible;update(true);
         }
@@ -137,7 +145,7 @@ public class ShirokoWallpaperService extends WallpaperService {
             if(inAmbientMode){
                 shift=0; // Xiaomi starts each new clock panel at the central step.
                 aodPosition=(aodPosition+1)%3;
-                Options o=new Options(ShirokoWallpaperService.this);
+                Options o=options();
                 hub.ambientOffset(target,0,!o.drift?0:o.side?shift:(aodPosition-1)*.035f);
                 Intent init=new Intent(MiuiWallpaperProtocol.AOD_INIT).setPackage("com.android.systemui");
                 int h=target==null?getResources().getDisplayMetrics().heightPixels:target.height;
@@ -162,7 +170,7 @@ public class ShirokoWallpaperService extends WallpaperService {
                 return null;
             }
             if("action_aod_offset".equals(action)&&target!=null){
-                if(new Options(ShirokoWallpaperService.this).side)return null;
+                if(options().side)return null;
                 lastCommand=action;
                 hub.ambientOffset(target,x/(float)Math.max(1,target.width),y/(float)Math.max(1,target.height));
                 return null;
@@ -186,7 +194,7 @@ public class ShirokoWallpaperService extends WallpaperService {
             if(visible&&!ambient&&miuiMode!=SceneState.AMBIENT)main.postDelayed(poll,400);
         }
         @Override public WallpaperColors onComputeColors() {
-            boolean night=new Options(ShirokoWallpaperService.this).night();
+            boolean night=options().night();
             return new WallpaperColors(Color.valueOf(night?0xff172a3b:0xfff6f7f8),
                 Color.valueOf(0xff68ded8),Color.valueOf(0xff67718c),night?0:WallpaperColors.HINT_SUPPORTS_DARK_TEXT);
         }
@@ -194,9 +202,9 @@ public class ShirokoWallpaperService extends WallpaperService {
             PowerManager power=(PowerManager)getSystemService(POWER_SERVICE);
             boolean interactive=power.isInteractive();
             KeyguardManager keyguard=(KeyguardManager)getSystemService(KEYGUARD_SERVICE);
-            Options options=new Options(ShirokoWallpaperService.this);
+            Options options=options();
             int mode=ambient?SceneState.AMBIENT:
-                (!isPreview()&&options.followSystem&&keyguard.isKeyguardLocked()?SceneState.LOCK:SceneState.HOME);
+                (!isPreview()&&!previewOnly()&&options.followSystem&&keyguard.isKeyguardLocked()?SceneState.LOCK:SceneState.HOME);
             if(miuiMode>=0)mode=miuiMode;
             if(miuiMode<0&&!ambient&&options.followSystem&&SystemClock.uptimeMillis()<bridgeUntil)mode=bridgeMode;
             if(target!=null) {
@@ -219,7 +227,7 @@ public class ShirokoWallpaperService extends WallpaperService {
         }
         @Override public void onAccuracyChanged(Sensor sensor,int accuracy) {}
         @Override public void onSharedPreferenceChanged(SharedPreferences p,String key) {
-            if(key!=null&&key.startsWith("aod")&&!isPreview()){
+            if(key!=null&&(key.startsWith("aod")||key.equals("activePrism"))&&!isPreview()){
                 shift=0;publish();
             }
             hub.settingsChanged();update(false);
@@ -229,6 +237,7 @@ public class ShirokoWallpaperService extends WallpaperService {
             main.removeCallbacksAndMessages(null);sensors.unregisterListener(this);
             if(receiverRegistered)unregisterReceiver(receiver);
             Options.prefs(ShirokoWallpaperService.this).unregisterOnSharedPreferenceChangeListener(this);
+            createDeviceProtectedStorageContext().getSharedPreferences("prism",0).unregisterOnSharedPreferenceChangeListener(this);
             hub.detach(target);target=null;engines.remove(this);super.onDestroy();
         }
     }

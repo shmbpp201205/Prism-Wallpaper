@@ -1,0 +1,5 @@
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/prism_description"
+    android:thumbnail="@drawable/prism_lock"
+    android:supportsMultipleDisplays="true"
+    android:supportsAmbientMode="false"/>

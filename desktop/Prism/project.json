@@ -1,0 +1,60 @@
+{
+  "title": "棱光 · Prism",
+  "description": "云光与夜幕之间。点击人物脸部，随机触发一个短暂的表情。约四秒后恢复「初见」。支持实时眨眼、视线跟随、双主题和超宽屏构图。",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "visibility": "private",
+  "general": {
+    "properties": {
+      "theme": {
+        "order": 0,
+        "text": "背景",
+        "type": "combo",
+        "value": "day",
+        "options": [
+          { "label": "云光 · 浅色", "value": "day" },
+          { "label": "星夜 · 暗色", "value": "night" }
+        ]
+      },
+      "gaze": {
+        "order": 1,
+        "text": "视线跟随鼠标",
+        "type": "bool",
+        "value": true
+      },
+      "strength": {
+        "order": 2,
+        "text": "动作幅度 (%)",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 150,
+        "step": 1
+      },
+      "butterflies": {
+        "order": 3,
+        "text": "飞舞的蝴蝶",
+        "type": "bool",
+        "value": true
+      },
+      "ambience": {
+        "order": 4,
+        "text": "星光与浮尘",
+        "type": "bool",
+        "value": true
+      },
+      "quality": {
+        "order": 5,
+        "text": "画质",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "自动 · 最高 8K", "value": "auto" },
+          { "label": "精细 · 原分辨率与高精纹理", "value": "native" },
+          { "label": "节能 · 限制渲染像素", "value": "eco" }
+        ]
+      }
+    }
+  }
+}

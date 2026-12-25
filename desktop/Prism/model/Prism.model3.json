@@ -1,0 +1,71 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Prism.moc3",
+    "Textures": [
+      "Prism.4096/texture_00.png",
+      "Prism.4096/texture_01.png",
+      "Prism.4096/texture_02.png",
+      "Prism.4096/texture_03.png"
+    ],
+    "DisplayInfo": "Prism.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "Still",
+        "File": "expressions/Still.exp3.json"
+      },
+      {
+        "Name": "Bloom",
+        "File": "expressions/Bloom.exp3.json"
+      },
+      {
+        "Name": "Wink",
+        "File": "expressions/Wink.exp3.json"
+      },
+      {
+        "Name": "Wonder",
+        "File": "expressions/Wonder.exp3.json"
+      },
+      {
+        "Name": "Bashful",
+        "File": "expressions/Bashful.exp3.json"
+      },
+      {
+        "Name": "Reverie",
+        "File": "expressions/Reverie.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/Idle.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "Porcelain",
+      "Name": "Face"
+    }
+  ]
+}

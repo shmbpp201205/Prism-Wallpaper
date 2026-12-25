@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">白子壁纸 · 小米接口适配</string>
+    <string name="app_name">棱光 · Prism 超级壁纸</string>
     <string-array name="xposed_scope">
         <item>com.miui.miwallpaper</item>
         <item>com.android.systemui</item>

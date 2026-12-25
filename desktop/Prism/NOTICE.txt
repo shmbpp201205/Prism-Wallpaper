@@ -1,0 +1,20 @@
+棱光 · Prism
+
+本工程使用用户提供的插画作为重绘和动画制作参考。
+人物和背景拆件经 Adobe Photoshop 脚本重新绘制。
+本地资源不依赖在线视频、外部图片或远程脚本。
+
+Live2D Cubism Core
+(C) 2019 Live2D Inc. All rights reserved.
+runtime/live2dcubismcore.min.js is the original redistributable runtime.
+The licensing notice in its header is preserved.
+https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html
+
+The model data was built with a modified subset of the MIT-licensed
+live2d-autorig-claude writer, copyright (c) 2026 henceketh.
+Source and original license are in tools/vendor in the working project.
+No sample artwork or sample model is used.
+
+本地预览可直接打开 index.html。浏览器内按 T 切换背景。
+将整份工程文件夹放进 Wallpaper Engine 安装目录中的 projects/myprojects。
+点击脸部随机改变表情，约四秒后恢复「初见」。

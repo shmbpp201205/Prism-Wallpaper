@@ -31,7 +31,7 @@ def main():
     with zipfile.ZipFile(sources, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for folder in ("app", "bridge", "vendor", "root-module", "licenses", "tests", "tools"):
             for path in sorted((ROOT / folder).rglob("*")):
-                if path.is_file() and path.suffix not in (".mp4", ".partial"):
+                if path.is_file() and path.suffix not in (".mp4", ".partial", ".aar", ".pyc", ".jks", ".keystore", ".pem", ".log"):
                     if folder == "tests" and not (
                         path.suffix in (".java", ".py")
                         or "miui-host" in path.relative_to(ROOT / folder).parts
@@ -43,11 +43,11 @@ def main():
                     ):
                         continue
                     archive.write(path, Path(ROOT.name) / path.relative_to(ROOT))
-        for filename in ("build.py", "package_release.py", "inspect_hyperos.py", "README.md"):
+        for filename in ("build.py", "package_release.py", "README.md"):
             archive.write(ROOT / filename, Path(ROOT.name) / filename)
-    installer = DIST / f"白子超级壁纸-K90-小米接口版-{VERSION}.zip"
+    installer = DIST / f"Prism-K90-{VERSION}.zip"
     with zipfile.ZipFile(installer, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for filename in (f"ShirokoSuperWallpaper-{VERSION}.apk",
+        for filename in (
                          f"ShirokoMiuiAdapter-{VERSION}.apk",
                          module.name):
             archive.write(DIST / filename, "dist/" + filename)

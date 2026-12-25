@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>棱光 · 实时预览</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f2ff;--mist:#bcbcd6;--lilac:#e9deff;--border:#eee8ff2c}
+*{box-sizing:border-box}
+body{margin:0;width:100vw;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 60% 95%,#24203b,#101020 73%);color:var(--ink);
+ font:14px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif}
+body,nav,.bar,.choice,.ctrl{display:flex;align-items:center;justify-content:center}
+iframe{display:block;border:0;width:100%;height:100%;background:#e5e9f3;box-shadow:0 8px 70px #05051955}
+button,select{font:inherit;color:inherit;cursor:pointer;outline-offset:4px;white-space:nowrap;border:0;background:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+svg{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;fill:none;flex:none}
+nav{position:fixed;inset:auto 0 0;flex-direction:column;gap:10px;padding:0 16px 24px;pointer-events:none;transition:opacity .38s,transform .38s;z-index:2}
+nav.hidden{opacity:0;transform:translateY(20px)}
+nav:not(.hidden)>*{pointer-events:auto}
+.bar,.pop,.peek{background:#19182ced;backdrop-filter:blur(22px);border:1px solid var(--border);
+ box-shadow:0 14px 45px #100d2d35, inset 0 1px 0 #ffffff0a}
+.bar{gap:10px;border-radius:26px;padding:8px 12px 8px 16px;max-width:100%;flex-wrap:wrap}
+.name{color:#e3d8ff;letter-spacing:.2em;font-weight:600;margin-left:2px}
+.mark{height:24px;width:24px;stroke:#ebc9fa;stroke-width:1.2}
+.pop{padding:8px 17px;border-radius:19px;font-size:13px;color:#e9e6f9}
+.choice{border-radius:19px;background:#06051a65;padding:3px;gap:2px}
+.choice button,.ctrl,select{height:31px;padding:0 13px;border-radius:17px;color:var(--mist)}
+.choice button:hover,.ctrl:hover,select:hover{background:#ffffff11;color:white}
+.choice button[aria-pressed=true]{background:var(--lilac);color:#231d39}
+.sep{border-left:1px solid var(--border);height:18px;margin:0 2px}
+.ctrl{padding:0;width:33px;flex:none}
+select{padding:0 5px;font:14px/1.3 "Segoe UI","Microsoft YaHei UI",sans-serif;letter-spacing:.025em}
+option{background:#181626;color:white}
+.peek{position:fixed;left:50%;bottom:0;padding:7px 24px 6px;transform:translateX(-50%);
+ border-radius:18px 18px 0 0;opacity:0;transition:opacity .25s;color:#ddd6f1}
+.peek:hover,.peek:focus-visible{opacity:.96}
+@media(max-width:640px){.name,.mark,.sep{display:none}.bar{padding:7px 8px;gap:4px}.choice button{padding:0 10px}.pop{font-size:12px}}
+@media(max-width:370px){.choice svg{display:none}.bar{gap:2px}.pop{padding:6px 8px}.ctrl{width:28px}}
+</style>
+</head>
+<body>
+<iframe title="棱光 Live2D 壁纸"></iframe>
+<button class="peek" title="显示预览工具栏" aria-label="显示预览工具栏"><svg viewBox="0 0 24 24"><path d="m5 16 7-7 7 7"/></svg></button>
+<nav aria-label="预览控制">
+ <div class="pop" role="status">正在加载本地模型…</div>
+ <div class="bar">
+  <svg viewBox="0 0 24 24" class="mark"><path d="m12 1 8 8-8 14L4 9zM4 9h16M12 1l-3 8 3 14 3-14z"/></svg>
+  <span class="name">棱光</span>
+  <span class="sep"></span>
+  <div class="choice">
+   <button data-theme="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>云光</button>
+   <button data-theme="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 3Q10 11 3 12q7 1 8 9 1-8 8-9-7-1-8-9Zm8-1v5m-2.5-2.5h5"/></svg>星夜</button>
+  </div>
+  <select aria-label="模拟屏幕比例">
+   <option value="0">当前窗口</option>
+   <option>16:9</option><option>16:10</option><option>3:2</option><option>4:3</option><option>5:4</option>
+   <option>21:9</option><option>32:10</option><option>32:9</option><option>9:16</option>
+  </select>
+  <span class="sep"></span>
+  <button class="ctrl screen" title="切换全屏 (F)" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
+  <button class="ctrl hide" title="收起工具栏，将鼠标移到窗口底部中央恢复" aria-label="收起工具栏"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+ </div>
+</nav>
+<script>
+const $=q=>document.querySelector(q),frame=$('iframe'),bar=$('nav'),select=$('select'),label=$('.pop');
+let timer,ready=false;
+function hide(){
+  bar.classList.add('hidden');
+  bar.inert=true;
+}
+function show(){
+  clearTimeout(timer);
+  bar.inert=false;
+  bar.classList.remove('hidden');
+  if(ready)timer=setTimeout(hide,5100);
+}
+function resize(){
+  const ratio=select.value.split(':').map(Number);
+  const r=ratio[0]/ratio[1]||innerWidth/innerHeight;
+  frame.style.width=Math.round(Math.min(innerWidth,innerHeight*r))+'px';
+  frame.style.height=Math.round(Math.min(innerHeight,innerWidth/r))+'px';
+}
+function full(){
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(show);
+  show();
+}
+function send(values){frame.contentWindow.postMessage({type:'prism-control',values},'*');}
+addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||!e.data||e.data.type!=='prism-state')return;
+  for(const b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',b.dataset.theme===e.data.options.theme);
+  if(e.data.ready && !ready){
+    ready=true;
+    label.textContent='点击脸部随机切换表情，约 4 秒后恢复初见';
+    show();
+  }
+  if(e.data.peek)show();
+});
+for(const b of document.querySelectorAll('[data-theme]'))b.onclick=()=>{send({theme:b.dataset.theme});show();};
+$('.screen').onclick=full;
+$('.hide').onclick=hide;
+$('.peek').onmouseenter=show;
+$('.peek').onclick=show;
+$('.peek').onfocus=show;
+bar.addEventListener('pointermove',show);
+select.onchange=()=>{resize();show();};
+select.onpointerdown=()=>clearTimeout(timer);
+addEventListener('resize',resize);
+addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.code==='KeyF')full();
+  if(e.code==='KeyT')send({theme:$('[data-theme=day]').getAttribute('aria-pressed')==='true'?'night':'day'});
+  if(e.code==='KeyH')bar.classList.contains('hidden')?show():hide();
+});
+resize();
+frame.src='Prism/index.html';
+</script>
+</body>
+</html>

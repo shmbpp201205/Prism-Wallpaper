@@ -1,7 +1,7 @@
 package com.shiroko.testhost;
 
 import android.os.*;
-import android.graphics.drawable.Icon;
+
 import dalvik.system.PathClassLoader;
 
 /** Tests the actual pulled Xiaomi Parcelable readers on a disposable emulator. */
@@ -14,35 +14,38 @@ public final class CatalogInteropTest {
         ClassLoader theme=new PathClassLoader(args[1],parent);
         for(boolean preview:new boolean[]{false,true}){
             String type=BASE+(preview?"SuperWallpaperPreviewSummaryData":"SuperWallpaperSummaryData");
-            Parcel input=Parcel.obtain(),transport=Parcel.obtain();
+            Parcel transport=Parcel.obtain();
             try{
-                input.writeInt(1);
-                input.writeFloat(.34f);input.writeFloat(.12f);
-                input.writeFloat(.65f);input.writeFloat(.60f);
-                input.writeString("shiroko");input.writeString("白子 · 超级壁纸");
-                input.writeString("Live2D");
-                input.writeString("com.shiroko.wallpaper");input.writeString("com.shiroko.wallpaper");
-                input.writeParcelable(Icon.createWithResource("com.shiroko.wallpaper",0x7f010001),0);
-                input.writeByte((byte)1);input.writeByte((byte)1);input.writeParcelable(null,0);
-                if(preview){
-                    input.writeParcelable(Icon.createWithResource("com.shiroko.wallpaper",0x7f010001),0);
-                    input.writeBundle(new Bundle());
+                Class<?> card=host.loadClass(type);
+                Bundle data=new Bundle();
+                data.putParcelableArray("cards",(Parcelable[])java.lang.reflect.Array.newInstance(card,1));
+                java.lang.reflect.Method append=Class.forName("com.shiroko.bridge.XiaomiCatalog").getDeclaredMethod(
+                    "append",Bundle.class,String.class,boolean.class,ClassLoader.class,
+                    android.content.pm.ServiceInfo.class,String.class,String.class);
+                append.setAccessible(true);
+                String[] ids={"shirokolive","prism"};
+                for(String id:ids){
+                    android.content.pm.ServiceInfo info=new android.content.pm.ServiceInfo();
+                    info.metaData=new Bundle();info.metaData.putInt("banner",0x7f010001);info.metaData.putInt("preview",0x7f010002);
+                    append.invoke(null,data,"cards",preview,host,info,id,id.equals("prism")?"棱光 · Prism":"白子 · 超级壁纸");
                 }
-                input.setDataPosition(0);
-                Parcelable.Creator<?> hostReader=(Parcelable.Creator<?>)host.loadClass(type).getField("CREATOR").get(null);
-                Parcelable object=(Parcelable)hostReader.createFromParcel(input);
-                if(input.dataAvail()!=0)throw new AssertionError("Unconsumed host fields");
-                object.writeToParcel(transport,0);transport.setDataPosition(0);
+                Parcelable[] cards=data.getParcelableArray("cards");
+                if(cards.length!=3||cards[0]!=null)throw new AssertionError("Original slot lost");
+                for(int i=1;i<cards.length;i++){
+                String expected=ids[i-1];
+                transport.setDataSize(0);transport.setDataPosition(0);
+                cards[i].writeToParcel(transport,0);transport.setDataPosition(0);
                 Parcelable.Creator<?> themeReader=(Parcelable.Creator<?>)theme.loadClass(type).getField("CREATOR").get(null);
                 Object received=themeReader.createFromParcel(transport);
                 if(transport.dataAvail()!=0)throw new AssertionError("Unconsumed theme fields");
                 int matches=0;
                 Class<?> base=theme.loadClass(BASE+"SuperWallpaperSummaryData");
                 for(java.lang.reflect.Field field:base.getDeclaredFields())
-                    if(field.getType()==String.class&&"shiroko".equals(field.get(received)))matches++;
-                if(matches!=1)throw new AssertionError("Expected exactly one shiroko ID: "+matches);
-                System.out.println("PASS real host -> real theme Parcel "+type+"; shiroko ID retained");
-            }finally{input.recycle();transport.recycle();}
+                    if(field.getType()==String.class&&expected.equals(field.get(received)))matches++;
+                if(matches!=1)throw new AssertionError("Expected exactly one wallpaper ID: "+matches);
+                System.out.println("PASS real host -> real theme Parcel "+type+"; "+expected+" ID retained");
+                }
+            }finally{transport.recycle();}
         }
     }
 }

@@ -16,3 +16,12 @@ __pycache__/
 /tests/*.txt
 .env
 local.properties
+
+/build-*/
+/desktop/work/
+/desktop/.venv/
+/desktop/art/PSD/
+/Artwork/*.psd
+/Artwork/*.png
+*.zip
+*.pyc

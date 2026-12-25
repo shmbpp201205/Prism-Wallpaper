@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 import java.util.Calendar;
 
 final class Options {
-    final int fps;
+    final int fps; final boolean prism; final String title,credit;
     final float scale, vertical;
-    final boolean parallax, followSystem, side, drift, icons;
+    final boolean parallax, followSystem, side, drift, icons, softUnlock;
     final int theme;
     private long checkedMinute=-1;
     private boolean cachedNight;
@@ -24,16 +24,20 @@ final class Options {
         }
         return preferences;
     }
-    Options(Context context) {
-        SharedPreferences p = prefs(context);
-        side=p.getBoolean("aodSide",false);
+    Options(Context context){this(context,prefs(context).getBoolean("activePrism",false));}
+    Options(Context context,boolean selected){
+        prism=selected;
+        SharedPreferences p=selected?context.createDeviceProtectedStorageContext().getSharedPreferences("prism",0):prefs(context);
+        title=p.getString("title","Distorted Fate");credit=p.getString("credit","Sakuzyo");
+        side=p.getBoolean("aodSide",selected);
         drift=p.getBoolean("aodMove",true);
         icons=p.getBoolean("aodIcons",true);
+        softUnlock=prism && p.getBoolean("softUnlock",true);
         fps = p.getInt("fps", 30);
         scale = Math.max(.65f, Math.min(1.25f, p.getInt("scale", 100) / 100f));
         vertical = Math.max(-.25f, Math.min(.25f, p.getInt("vertical", 0) / 100f));
         parallax = p.getBoolean("parallax", true);
-        followSystem = p.getBoolean("followSystem", true);
+        followSystem = prism || p.getBoolean("followSystem", true);
         theme = p.getInt("theme", 0);
     }
     boolean night() {

@@ -2,6 +2,8 @@
     <string name="app_name">白子 · 超级壁纸</string>
     <string name="super_wallpaper_id">shiroko</string>
     <string name="wallpaper_description">静态俯视光环 · 锁屏小景到桌面放大</string>
+    <string name="prism_name">棱光 · Prism</string>
+    <string name="prism_description">月弧与晨光 · 日夜双景</string>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>

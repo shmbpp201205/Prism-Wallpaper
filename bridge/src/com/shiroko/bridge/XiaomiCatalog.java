@@ -29,14 +29,19 @@ final class XiaomiCatalog {
                                 ||hook.hasThrowable()||!(hook.getResult() instanceof Bundle))return;
                         try{
                             Context context=((ContentProvider)hook.thisObject).getContext();
-                            ServiceInfo info=context.getPackageManager().getServiceInfo(
-                                new ComponentName(PKG,PKG+".superwallpaper.ShirokoSuperWallpaper"),128);
                             Bundle original=(Bundle)hook.getResult();
                             Bundle result=new Bundle(original);
-                            append(result,"result_super_wallpaper_data",false,loader,info);
-                            append(result,"result_super_wallpaper_preview_data",true,loader,info);
+                            try {
+                                addCard(context,result,loader,"Shirokolive","shirokolive","白子 · 超级壁纸");
+                            } catch(android.content.pm.PackageManager.NameNotFoundException old){
+                                addCard(context,result,loader,"Shiroko","shiroko","白子 · 超级壁纸");
+                            }
+                            try {
+                                addCard(context,result,loader,"Prism","prism","棱光 · Prism");
+                            } catch(android.content.pm.PackageManager.NameNotFoundException old){
+                                // The old system module is still mounted until reboot.
+                            }
                             hook.setResult(result);
-                            XposedBridge.log("ShirokoCatalog: appended shiroko to Xiaomi catalogue");
                         }catch(android.content.pm.PackageManager.NameNotFoundException ignored){
                             // Wallpaper uninstalled: keep the official catalogue untouched.
                         }catch(Throwable error){XposedBridge.log("ShirokoCatalog: "+error);}
@@ -45,8 +50,16 @@ final class XiaomiCatalog {
             XposedBridge.log("ShirokoCatalog: Xiaomi resource provider attached");
         }catch(Throwable error){XposedBridge.log("ShirokoCatalog unavailable: "+error);}
     }
+    private static void addCard(Context context,Bundle bundle,ClassLoader loader,String component,
+            String id,String title)throws Exception{
+        ServiceInfo info=context.getPackageManager().getServiceInfo(
+            new ComponentName(PKG,PKG+".superwallpaper."+component+"SuperWallpaper"),128);
+        append(bundle,"result_super_wallpaper_data",false,loader,info,id,title);
+        append(bundle,"result_super_wallpaper_preview_data",true,loader,info,id,title);
+        android.util.Log.i("ShirokoCatalog","Added "+id+" banner="+info.metaData.getInt("banner"));
+    }
     private static void append(Bundle bundle,String key,boolean preview,ClassLoader loader,
-            ServiceInfo info)throws Exception{
+            ServiceInfo info,String id,String title)throws Exception{
         Parcelable[] previous=bundle.getParcelableArray(key);
         if(previous==null||previous.length==0)return;
         Class<?> type=Class.forName(BASE+(preview?"SuperWallpaperPreviewSummaryData":
@@ -58,7 +71,7 @@ final class XiaomiCatalog {
             parcel.writeInt(1);
             parcel.writeFloat(.34f);parcel.writeFloat(.12f);
             parcel.writeFloat(.65f);parcel.writeFloat(.60f);
-            parcel.writeString("shiroko");parcel.writeString("白子 · 超级壁纸");
+            parcel.writeString(id);parcel.writeString(title);
             parcel.writeString("Live2D · 息屏、锁屏与桌面连续过渡");
             parcel.writeString(PKG);parcel.writeString(PKG);
             parcel.writeParcelable(icon(info,"banner"),0);

@@ -16,7 +16,7 @@ final class MiuiIntegration {
     static boolean openWallpaperPicker(Activity activity) {
         Intent superWallpaper=new Intent().setClassName("com.android.thememanager",
             "com.android.thememanager.superwallpaper.activity.UnitySuperWallpaperDetailActivity");
-        superWallpaper.putExtra("id","shiroko");
+        superWallpaper.putExtra("id","shirokolive");
         superWallpaper.putExtra("package_name",activity.getPackageName());
         superWallpaper.putExtra("desk_position_count",1);
         superWallpaper.putExtra("clock_position_x",.34f);

@@ -210,7 +210,7 @@ public final class MainActivity extends Activity implements SurfaceHolder.Callba
     }
     @Override public void surfaceCreated(SurfaceHolder holder) {}
     @Override public void surfaceChanged(SurfaceHolder holder,int format,int width,int height) {
-        if(target==null)target=hub.attach(holder.getSurface(),width,height);
+        if(target==null)target=hub.attach(holder.getSurface(),width,height,-1);
         else{target.width=width;target.height=height;}
         target.visible=resumed;hub.refresh(target,mode,true);
     }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23625690' d='M3 17L23 1L45 17L24 47Z'/%3E%3Cpath fill='%23f0b7da' d='M3 17L23 1L17 17L24 47Z'/%3E%3Cpath fill='%23dadfff' d='M23 1L45 17H30L24 47Z'/%3E%3C/svg%3E">
+  <title>棱光 · Prism</title>
+  <style>
+    :root {color-scheme:light dark;background:#e3e7f3}
+    * {box-sizing:border-box}
+    body,html,canvas {width:100%;height:100%;margin:0;overflow:hidden}
+    canvas {display:block;touch-action:none;user-select:none}
+    output {position:fixed;inset:auto 4vw 6vh;max-width:42em;border-radius:14px;padding:1.25em 1.6em;
+      background:#14132dec;color:#fff;line-height:1.8;font:16px/1.8 'Microsoft YaHei',sans-serif}
+    output:empty {display:none}
+  </style>
+  <script src="runtime/settings.js"></script>
+</head>
+<body>
+  <canvas aria-label="棱光，点击脸部切换表情"></canvas>
+  <output></output>
+  <script src="runtime/live2dcubismcore.min.js"></script>
+  <script src="model/config.js"></script>
+  <script src="art/coords.js"></script>
+  <script src="runtime/model.js"></script>
+  <script src="runtime/motion.js"></script>
+  <script src="runtime/scene.js"></script>
+  <script src="runtime/wallpaper.js"></script>
+</body>
+</html>

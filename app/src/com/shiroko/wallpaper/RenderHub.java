@@ -26,7 +26,7 @@ final class RenderHub {
         volatile String error = "";
         int requestedMode = SceneState.LOCK;
         EGLSurface surface = EGL14.EGL_NO_SURFACE;
-        SceneRenderer scene;
+        SceneRenderer scene; volatile int override=-1; Options local;
         long previous, due;
         boolean dirty = true;
         String stats = "not drawn";
@@ -53,9 +53,9 @@ final class RenderHub {
         HandlerThread thread=new HandlerThread("ShirokoGL",android.os.Process.THREAD_PRIORITY_DISPLAY);
         thread.start(); handler=new Handler(thread.getLooper());
     }
-    Target attach(Surface surface,int w,int h) {
+    Target attach(Surface surface,int w,int h,int sceneOverride) {
         Target target=new Target(); target.width=w; target.height=h;
-        target.nativeSurface=surface;
+        target.override=sceneOverride;target.nativeSurface=surface;
         handler.post(()->{
             if (target.removed || !surface.isValid()) return;
             try {
@@ -118,7 +118,7 @@ final class RenderHub {
     void settingsChanged() {
         handler.post(()->{
             options=new Options(context);
-            for(Target target:targets){target.dirty=true;target.due=0;}
+            for(Target target:targets){target.local=null;target.dirty=true;target.due=0;}
             wake();
         });
     }
@@ -166,7 +166,10 @@ final class RenderHub {
                 try {
                     if(!EGL14.eglMakeCurrent(display,target.surface,target.surface,glContext))
                         throw new IllegalStateException("EGL context unavailable");
-                    if(target.scene==null)target.scene=new SceneRenderer(context,target.width,target.height);
+                    if(target.local==null)target.local=target.override<0?options:new Options(context,target.override==1);
+                    Options options=target.local;
+                    if(target.scene!=null&&target.scene.prism!=options.prism){target.scene.close();target.scene=null;}
+                    if(target.scene==null)target.scene=new SceneRenderer(context,target.width,target.height,options.prism);
                     float dt=target.previous==0?1f/30f:Math.min(.1f,(now-target.previous)/1000f);
                     target.previous=now;
                     target.scene.render(target.width,target.height,dt,target.state,options,

@@ -31,7 +31,7 @@ public final class WallpaperPreferences extends ContentProvider {
             try{token.linkToDeath(death,0);}
             catch(android.os.RemoteException dead){s.release();return Bundle.EMPTY;}
             owner=token;
-            preview=hub.attach(s,args.getInt("width"),args.getInt("height"));
+            preview=hub.attach(s,args.getInt("width"),args.getInt("height"),args.getBoolean("prism")?1:0);
             preview.visible=true;hub.settingsChanged();hub.refresh(preview,mode,true);
         }else if(owner==token&&preview!=null){
             if("detach".equals(action))close(token);
@@ -49,11 +49,17 @@ public final class WallpaperPreferences extends ContentProvider {
         c.enforceCallingPermission("android.permission.WRITE_SECURE_SETTINGS","Settings only");
         if(!"com.android.settings".equals(getCallingPackage()))throw new SecurityException("Settings only");
         if("preview".equals(method)&&args!=null)return preview(key,args);
-        SharedPreferences p=Options.prefs(c);
+        boolean prism=args!=null&&args.getBoolean("prism");
+        SharedPreferences p=prism?c.createDeviceProtectedStorageContext().getSharedPreferences("prism",0):Options.prefs(c);
+        if("activate".equals(method))Options.prefs(c).edit().putBoolean("activePrism",prism).apply();
         if("set".equals(method)&&args!=null&&key!=null){
             int v=args.getInt("value");
             SharedPreferences.Editor editor=p.edit();
             switch(key){
+                case "softUnlock":
+                    if(!prism)throw new IllegalArgumentException(key);
+                    editor.putBoolean(key,v!=0);break;
+                case "title":case "credit":String text=args.getString("text","").trim();if(text.length()<=48)editor.putString(key,text);break;
                 case "aodMove":case "aodSide":case "aodIcons":case "parallax":case "followSystem":
                     editor.putBoolean(key,v!=0);break;
                 case "scale":editor.putInt(key,Math.max(65,Math.min(125,v)));break;
@@ -66,8 +72,10 @@ public final class WallpaperPreferences extends ContentProvider {
             synchronized(this){if(preview!=null)RenderHub.get(c).settingsChanged();}
         }
         Bundle b=new Bundle();
+        if(prism)b.putInt("softUnlock",p.getBoolean("softUnlock",true)?1:0);
+        b.putString("title",p.getString("title","Distorted Fate"));b.putString("credit",p.getString("credit","Sakuzyo"));
         for(String k:new String[]{"aodSide","aodMove","aodIcons","parallax","followSystem"})
-            b.putInt(k,p.getBoolean(k,!k.equals("aodSide"))?1:0);
+            b.putInt(k,p.getBoolean(k,prism||!k.equals("aodSide"))?1:0);
         b.putInt("scale",p.getInt("scale",100));b.putInt("vertical",p.getInt("vertical",0));
         b.putInt("theme",p.getInt("theme",0));b.putInt("fps",p.getInt("fps",30));return b;
     }

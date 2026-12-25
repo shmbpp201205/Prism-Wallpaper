@@ -6,13 +6,15 @@ import static android.opengl.GLES20.*;
 
 /** Real native Cubism rendering, with a continuous camera across wallpaper states. */
 final class SceneRenderer {
-    private final ShirokoModel model;
+    final boolean prism; PrismRenderer lunar; private final ShirokoModel model;
     private final HaloMesh halo;
     private final Quad background, foreground, twig;
     private long frames;
     private float seconds;
 
-    SceneRenderer(Context context, int width, int height) {
+    SceneRenderer(Context context, int width, int height,boolean prism) {
+        this.prism=prism;
+        if(prism){lunar=new PrismRenderer(context,width,height);model=null;halo=null;background=foreground=twig=null;return;}
         background = new Quad(); background.load(context, "background/bgM1.bb677408.png");
         foreground = new Quad(); foreground.load(context, "background/bgM.e60904df.png");
         twig = new Quad(); twig.load(context, "background/twigM.embedded.png");
@@ -23,6 +25,7 @@ final class SceneRenderer {
     }
     void render(int w, int h, float dt, SceneState state, Options options,
                 float tiltX, float tiltY) {
+        if(prism){lunar.render(w,h,dt,state,options,tiltX,tiltY);frames++;seconds+=dt;return;}
         state.step(dt, tiltX, tiltY, options.night());
         float a = state.ambient, n = state.night;
         float awake=1-a;
@@ -85,6 +88,6 @@ final class SceneRenderer {
     static float mix(float a,float b,float t) { return a+(b-a)*t; }
     String diagnostics() { return "frames="+frames+" animationSeconds="+seconds; }
     void close() {
-        model.releaseModel(); halo.close(); background.close(); foreground.close(); twig.close();
+        if(prism){lunar.close();return;}model.releaseModel(); halo.close(); background.close(); foreground.close(); twig.close();
     }
 }
