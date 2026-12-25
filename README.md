@@ -1,36 +1,50 @@
-# 白子 · Shiroko Super Wallpaper 1.4.1
+# Prism Wallpaper · 棱光超级壁纸
 
-[中文](#中文) · [English](#english) · [下载 / Download](https://github.com/shmbpp201205/ShirokoSuperWallpaper/releases/tag/v1.4.1)
+[中文](#中文) · [English](#english) · [v1.5.5](https://github.com/shmbpp201205/Prism-Wallpaper/releases/tag/v1.5.5) · [白子 / Shiroko v1.4.1](https://github.com/shmbpp201205/Prism-Wallpaper/releases/tag/v1.4.1)
+
+![棱光 · Prism — day and night](desktop/Preview/昼夜对照.jpg)
+
+| 下载 · Downloads | 内容 · Contents |
+| --- | --- |
+| [Android · REDMI K90](https://github.com/shmbpp201205/Prism-Wallpaper/releases/download/v1.5.5/Prism-K90-1.5.5.zip) | LSPosed 适配器 + KernelSU 模块 / Adapter APK and system module |
+| [Wallpaper Engine](https://github.com/shmbpp201205/Prism-Wallpaper/releases/download/v1.5.5/Prism-WallpaperEngine-1.5.5.zip) | 电脑端完整工程与离线预览 / Ready-to-use web wallpaper and offline preview |
+| [Live2D](https://github.com/shmbpp201205/Prism-Wallpaper/releases/download/v1.5.5/Prism-Live2D-1.5.5.zip) | MOC3、4 张 4096 贴图、6 个表情及待机动作 / Model, four 4K textures, six expressions and idle motion |
+| [设计素材 · Design kit](https://github.com/shmbpp201205/Prism-Wallpaper/releases/download/v1.5.5/Prism-Design-1.5.5.zip) | 7 份 PSD、89 个拆件、绘图路径与手机版素材 / Layered PSDs, PNG parts, paths and mobile artwork |
+| [源码 · Source](https://github.com/shmbpp201205/Prism-Wallpaper/archive/refs/tags/v1.5.5.zip) | Android、桌面网页、绘图和绑定脚本 / Android, desktop, painting and rigging code |
 
 ## 中文
 
-为 REDMI K90 制作的 Live2D 超级壁纸。息屏时显示光环，唤醒时光环移到白子头顶，解锁后镜头拉近。实测环境：HyperOS 3 `OS3.0.4.0.WPKCNXM`、KernelSU + NoMount、LSPosed。依赖小米系统内部接口，其他机型和系统版本未验证。
+手机上，息屏月弧在唤醒时放大成月面，解锁后进入棱光的 Live2D 桌面。电脑端支持昼夜主题、视线跟随、点击表情和超宽屏构图。两个平台共用角色模型，分别实现交互与渲染。
 
-### 安装和使用
+### 手机安装
 
-1. 从 Release 下载 `ShirokoMiuiAdapter-1.4.1.apk` 和 `ShirokoSuperWallpaper-RootModule-1.4.1.zip`。不需要下载 GitHub 自动生成的源码压缩包。如果曾单独安装普通壁纸 APK，先备份配置、切换到系统壁纸并卸载普通版。
-2. 安装适配 APK，在 LSPosed 启用模块并勾选下表四个作用域。在 KernelSU 安装 RootModule ZIP，重启并解锁一次。
-3. 打开 **设置 → Live2D动态超级壁纸 → 白子**。入口在 Google 和「更多设置」之间，没有桌面图标。切换桌面、锁屏、息屏实时预览，点击「预览与应用」进入小米壁纸预览并应用。内嵌预览仅显示壁纸；实际时钟和通知由系统叠加。
-4. 在系统中开启息屏显示。选择「锁屏联动」或「时钟与光环并排」，分别控制定时移动、通知图标。关闭移动只固定位置，时间仍更新。息屏选项下次息屏生效。设置界面跟随系统深浅色，壁纸配色独立；可调整构图、视差、解锁放大和帧率。
+实测配置：REDMI K90、HyperOS 3 `OS3.0.4.0.WPKCNXM`、KernelSU + NoMount、LSPosed。其他系统版本的小米内部接口可能不同。
 
-| LSPosed 作用域 / Scope | Package |
-| --- | --- |
-| 壁纸 / Wallpaper | `com.miui.miwallpaper` |
-| 系统界面 / System UI | `com.android.systemui` |
-| 息屏 / Always-on display | `com.miui.aod` |
-| 设置 / Settings | `com.android.settings` |
+1. **先解压 K90 外层压缩包**。安装 `dist/ShirokoMiuiAdapter-1.5.5.apk`。文件名保留旧项目名，LSPosed 内显示为「棱光 · Prism 超级壁纸」。
+2. 启用模块，勾选壁纸 `com.miui.miwallpaper`、系统界面 `com.android.systemui`、息屏 `com.miui.aod` 和设置 `com.android.settings`。
+3. 在 KernelSU 安装里面的 `dist/ShirokoSuperWallpaper-RootModule-1.5.5.zip`，重启并解锁。新版保留白子入口和原有配置。普通测试 APK 不要与系统版混装。
+4. 在小米「超级壁纸」列表选择带 **Distorted Fate / Sakuzyo** 的月球封面，预览后点「应用」。也可从「设置 → Live2D动态超级壁纸 → 棱光 · Prism」进入。没有桌面启动图标。
+5. 在系统中开启息屏显示。壁纸设置提供锁屏联动、月弧衬托时钟、定时移动和通知开关。可编辑或恢复锁屏文字，调整桌面配色、位置、大小、视差和帧率。选「柔和」经晨空或星空淡入桌面；选「原版」恢复原光效。在内嵌预览中依次点锁屏、桌面即可对比。
 
-**排查与卸载：** 入口缺失先检查设置作用域；只有锁屏和桌面时，确认系统版模块已挂载，并检查系统界面和息屏作用域。修改作用域后重启。卸载前换回系统壁纸，移除 Root 模块、禁用并卸载适配器，再重启。
+找不到入口时先核对四个作用域并重启。卸载前切回系统静态壁纸，再停用并移除系统模块和适配器，重启。
 
-### 实现原理
+![锁屏到桌面 · Soft unlock](Artwork/Prism-1.5.5-soft.jpg)
 
-- `app/` 使用 WallpaperService、Cubism Java 和 OpenGL ES 渲染。RenderHub 管理真实壁纸与设置预览的独立 Surface，预览移出可视区时暂停。系统版通过 `root-module/` 挂载为系统应用，声明 `AMBIENT_WALLPAPER`，接收息屏状态。
-- `bridge/` 在小米壁纸目录加入入口，在系统设置中嵌入配置页，通过受限的 WallpaperPreferences 接口传递预览 Surface 和选项。系统时钟负责日期、电量和通知。联动布局保留原生时钟；并排布局把时钟位移同步给光环。
-- 唤醒时，SceneRenderer 从上次息屏光环位置出发，以模型光环网格的 UV 和实时顶点计算锚点，随镜头变换对齐角色。`tools/prepare_halo.py` 将光环 OBJ 和 UV 转换为运行时数据。`tests/` 包含模拟器检查和小米命令测试宿主。
+### 电脑端与模型
 
-### 自行构建
+解压 Wallpaper Engine 包，把整个 `Prism` 文件夹复制到 `wallpaper_engine/projects/myprojects/`，确认 `Prism/project.json` 与 `index.html` 同级。用 Wallpaper Engine 打开本地项目。也可直接打开 `预览.html`，或在浏览器打开 `Prism/index.html`，按 T 切换昼夜。点击脸部会触发临时表情。详见[桌面使用说明](desktop/使用说明.md)。
 
-使用 Python 3、JDK 21、Android SDK Platform 36 和 Build Tools 36.0.0，设置 `JAVA_HOME`、`ANDROID_HOME`。从 [Live2D 官方](https://www.live2d.com/en/sdk/download/java/) 获取 Cubism SDK for Java 5 R6，把专有 Core 文件复制到 `vendor/Live2DCubismCore.aar`。从仓库根目录运行下方命令。无需 Gradle 或作者私钥。首次构建会自动生成 `keys/personal.jks`，请备份且不要提交。不同签名不能覆盖安装；切换签名时先备份，按上文卸载并清理旧安装后再安装。
+独立模型用 `Prism/Prism.model3.json` 加载。此工程用脚本直接生成 `.moc3`，没有 Cubism Editor 的 `.cmo3`。修改拆件用 PSD，修改网格与参数用 `desktop/tools/rig.py`。背景、物理响应和点击逻辑由壁纸程序驱动。
+
+### 实现与修改
+
+- `app/src/com/shiroko/wallpaper/`：WallpaperService 接收状态，RenderHub 在共享 GL 线程分别绘制预览与实际壁纸。PrismRenderer 将月面、光束、文字与 Live2D 分层合成，柔和模式通过天空覆盖整幅场景，避免单独淡化角色零件。
+- `bridge/` 为小米原生目录和系统设置提供入口，同步原生息屏时钟的位置。`root-module/` 挂载声明息屏权限的系统版 APK。`tools/lunar_light.py` 生成月面光效，`tools/cover.py` 重制封面。
+- `desktop/Prism/runtime/` 管理 WebGL、交互和 Wallpaper Engine 属性。`desktop/art/painted/` 内含全部 PNG 拆件，可直接重建。要改 PSD，将设计包解压到干净的源码根目录，保留同名目录层级。`Prism_Character.psd` 和 `Prism_Atmosphere.psd` 是拆件源，`Prism_Composition.psd` 是构图稿；`Artwork/` 含手机端月面、月弧与精修版。详见[制作与验证](desktop/制作与验证.md)。
+
+### 构建
+
+安卓：Python 3.12、JDK 21、Android SDK Platform 36、Build Tools 36.0.0。设置 `JAVA_HOME` 和 `ANDROID_HOME`。从 [Live2D 官方](https://www.live2d.com/en/sdk/download/java/) 获取 Cubism SDK for Java 5 R6，把 Core 放到 `vendor/Live2DCubismCore.aar`。在仓库根目录执行下方命令，输出到 `dist/`。无需 Gradle 或作者私钥。首次构建自动生成本地测试签名 `keys/personal.jks`，请勿提交。不同签名无法覆盖安装，切换签名前需备份并卸载旧版。
 
 ```sh
 python build.py
@@ -39,31 +53,55 @@ python build.py --system
 python package_release.py
 ```
 
+电脑：运行成品无需编译。改图集或绑定时，在 Windows 下使用 Python 3.12、Node.js 24 和 PowerShell。从仓库根目录执行：
+
+```powershell
+cd desktop
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r tools/requirements.txt
+.\tools\rebuild.ps1 -Mode Pack
+# 修改 PSD 后先 Check，再用 Import 替代 Pack / After editing PSDs, use Check then Import instead of Pack.
+# .\tools\rebuild.ps1 -Mode Check
+# .\tools\rebuild.ps1 -Mode Import
+cd ..
+python tools/sync_prism.py
+```
+
+最后一步将模型、动作和四张 2048 图集同步到安卓工程，之后重新构建 APK。只改电脑端时跳过同步。`Repaint` 会用 Photoshop 脚本覆盖美术文件，请在副本中运行。
+
 ## English
 
-A Live2D Super Wallpaper for REDMI K90. The always-on display (AOD) shows a halo that aligns with Shiroko as the screen wakes. Unlocking brings the camera closer. Tested on HyperOS 3 `OS3.0.4.0.WPKCNXM` with KernelSU, NoMount and LSPosed. The integration uses Xiaomi internal interfaces; other devices and firmware builds are unverified.
+Prism expands a lunar crescent on the always-on display into a moonlit lock screen, then reveals an animated Live2D home screen. The desktop version shares the character rig and adds mouse tracking, expressions and responsive framing. Choose the appropriate download in the table above.
 
-### Installation and use
+### HyperOS installation
 
-1. Download `ShirokoMiuiAdapter-1.4.1.apk` and `ShirokoSuperWallpaper-RootModule-1.4.1.zip` from Releases. If a standalone wallpaper APK is installed, back up its settings, switch to a stock wallpaper and uninstall that APK first.
-2. Install the adapter APK. Enable it in LSPosed for all four packages in the table above. Install the RootModule ZIP through KernelSU, reboot and unlock once.
-3. Open **Settings → Live2D动态超级壁纸 → 白子** between Google and Additional settings. There is no launcher icon. Switch between home, lock and AOD previews. Tap **预览与应用** (Preview and apply) to apply through Xiaomi’s wallpaper preview. The embedded preview renders the wallpaper layer only; the system adds the clock and notifications on the device.
-4. Enable AOD in system settings. Choose the linked lock-screen clock or the side-by-side layout. Clock movement and notification icons have separate switches, effective on the next AOD session. A stationary clock still updates. Adjust framing, parallax, unlock zoom and frame rate on the same page. Settings follows system light/dark mode independently of the wallpaper.
+Tested on REDMI K90, HyperOS 3 `OS3.0.4.0.WPKCNXM`, KernelSU with NoMount and LSPosed. The Xiaomi interfaces are specific to this build. Other devices and ROMs have not been verified.
 
-**Troubleshooting and removal:** If the entry is missing, check the Settings scope. If only home and lock work, check the system module mount and the System UI and AOD scopes. Reboot after scope changes. To uninstall, switch to a stock wallpaper, remove the root module, disable and uninstall the adapter, then reboot.
+1. **Extract the outer K90 archive**. Install `dist/ShirokoMiuiAdapter-1.5.5.apk`. The filenames retain the previous project name for upgrade compatibility. Enable **棱光 · Prism 超级壁纸** in LSPosed.
+2. Select Wallpaper (`com.miui.miwallpaper`), System UI (`com.android.systemui`), Always-on display (`com.miui.aod`) and Settings (`com.android.settings`).
+3. Install the inner `dist/ShirokoSuperWallpaper-RootModule-1.5.5.zip` in KernelSU, then reboot and unlock once. Do not install the standalone test APK alongside the system module. The Shiroko card remains available.
+4. Select the **Distorted Fate / Sakuzyo** moon card in Xiaomi Super Wallpapers. Preview, then tap Apply. Settings → Live2D动态超级壁纸 → 棱光 · Prism also opens the controls. There is no launcher icon.
+5. Enable AOD in the system. Choose a linked clock or a crescent behind the clock; movement and notification icons are independent. Edit or reset the lock captions, adjust framing, parallax, frame rate and theme. Select 柔和 (Soft, default) or 原版 (Original) and tap 锁屏 (Lock) then 桌面 (Home) to compare.
 
-### How it works
+If the entry is missing, check the four scopes and reboot. To remove the wallpaper, switch to a stock wallpaper, remove the system module and adapter, then reboot.
 
-- `app/` renders with WallpaperService, Cubism Java and OpenGL ES. RenderHub manages separate surfaces for wallpaper and Settings, suspending off-screen previews. `root-module/` mounts the system build with the `AMBIENT_WALLPAPER` permission request for ambient callbacks.
-- `bridge/` integrates with Xiaomi’s catalog and Settings. A restricted WallpaperPreferences provider relays the preview surface and options. Xiaomi renders the date, battery and notification icons. The linked layout uses the native lock-style clock; the side-by-side layout forwards its displacement to the halo.
-- On wake, SceneRenderer begins at the last AOD position and tracks an anchor computed from the halo mesh’s UV coordinates and animated vertices. The camera aligns the halo with the character. `tools/prepare_halo.py` converts OBJ geometry and UV data. `tests/` includes emulator checks and a test host for Xiaomi commands.
+### Wallpaper Engine and Live2D
 
-### Build from source
+Extract the desktop archive. Copy the entire `Prism` directory to `wallpaper_engine/projects/myprojects/`. Keep `project.json` next to `index.html`. Select the local wallpaper in Wallpaper Engine or open `预览.html` offline. In a browser, open `Prism/index.html` and press T to switch skies. Click the face for a temporary expression. Adjust quality, gaze, motion, butterflies and particles in Wallpaper Engine properties.
 
-Use Python 3, JDK 21, Android SDK Platform 36 and Build Tools 36.0.0. Set `JAVA_HOME` and `ANDROID_HOME`. Obtain Cubism SDK for Java 5 R6 from [Live2D](https://www.live2d.com/en/sdk/download/java/) and copy the proprietary Core library to `vendor/Live2DCubismCore.aar`. Run the four commands above from the repository root. Outputs go to `dist/`. No Gradle or original signing key is required. The first build generates `keys/personal.jks`. Keep a private backup for future updates. A different signing key requires backing up settings and removing the previous installation first.
+For the standalone runtime model, load `Prism/Prism.model3.json`. The Python rig generates MOC3 directly; there is no Cubism Editor `.cmo3` project. The wallpaper supplies the scenery, physics and click behavior. For mesh and parameter changes, edit `desktop/tools/rig.py`.
 
-Core SHA-256: `3f05da57ab855e803000e6353888dd561c47758598c6c0200dcd0109312705f8`
+### Implementation and rebuild
 
-### 资源与许可 / Credits and licensing
+- Android: `app/` contains the wallpaper services, shared OpenGL rendering thread and PrismRenderer. Soft unlock fades the whole scene through the morning or night sky so overlapping character parts stay opaque. `bridge/` adds native catalog cards, Settings controls and clock position updates. `root-module/` mounts the system APK for ambient display support.
+- Use Python 3.12, JDK 21, Android SDK Platform 36 and Build Tools 36.0.0. Set `JAVA_HOME` and `ANDROID_HOME`. Obtain [Cubism SDK for Java 5 R6](https://www.live2d.com/en/sdk/download/java/) and place its proprietary Core at `vendor/Live2DCubismCore.aar`. Run the four `python` commands in the build section above from the repository root. Output goes to `dist/`. No Gradle or original signing key is required. Keep the locally generated test keystore private. Back up your settings and remove the previous installation before changing signers.
+- Desktop: edit JavaScript in `desktop/Prism/runtime/` for WebGL rendering, motion and property callbacks. The web wallpaper runs without a build. Use the PowerShell block above with Python 3.12 and Node.js 24 to regenerate textures and the rig from the included PNGs. The optional `tools/sync_prism.py` copies the rebuilt model, idle motion and four 2K atlases to Android before building the APK.
+- For PSD edits, merge the design ZIP into a fresh checkout. In `desktop/art/PSD`, edit Character or Atmosphere while preserving layer names and bounds. Composition is a proof, not an input. Run `Check` then `Import` in place of `Pack`. Photoshop 2024 is used for repainting; `Repaint` overwrites artwork. Phone layers are under `Artwork/`, with `-PS.psd` for the retouched versions.
 
-[模型和背景 / Model and backgrounds](licenses/官网资源来源.json) · [光环 / Halo](licenses/Kivo光环来源.json) · [SDK licenses](licenses/). Xposed API 82 仅用于编译 / compile-time only. 非官方个人项目，第三方素材与 SDK 权利归各自所有者，遵循各自许可。Unofficial fan project. Third-party assets and SDKs remain subject to their respective owners’ terms. No affiliation with Xiaomi, REDMI, NEXON, Yostar, Live2D or Kivo.
+### 验证与许可 · Verification and credits
+
+安卓已独立签名编译；桌面端已核对 PSD 拆件、模型重建、贴图和 Edge 离线交互，未在 Wallpaper Engine 客户端内实测。Android was rebuilt with a separate signing key. Desktop checks covered PSD parts, identical MOC3 regeneration, texture consistency and offline interaction in Edge, not the Wallpaper Engine client itself.
+
+[Desktop notices](desktop/Prism/NOTICE.txt) · [Rig writer](desktop/tools/vendor/LICENSE.txt) · [Saira](licenses/Saira-OFL.txt) · [Shiroko](licenses/官网资源来源.json) · [Halo](licenses/Kivo光环来源.json) · [SDK notices](licenses/)
+
+非官方个人项目。第三方素材、字体和 SDK 的权利归各自所有者。Unofficial personal project. Third-party assets, fonts and SDKs remain subject to their respective owners’ terms. Xposed API 82 is a compile-time dependency.
